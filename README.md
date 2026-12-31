@@ -2,11 +2,10 @@
 
 **Convective Cell Trajectory Guided Precipitation Nowcasting**
 
-This repository provides the data preparation and evaluation tools for
-CellTrajCast. It supports Shanghai and SEVIR radar sequences, pixel-level
-verification, and trajectory and area scores from externally tracked fields.
+This repository provides tools for preparing Shanghai and SEVIR radar
+sequences and evaluating CellTrajCast forecasts at the pixel level.
 
-**Release scope** · Model training, inference, weights, tracking software and
+**Release scope** · Model training, inference, weights and
 datasets are outside this initial release. The tools run on CPU.
 
 ## Quick start
@@ -104,10 +103,5 @@ per-threshold scores, lead curves, the last ten leads, and raw counts.
 Set `--expected` to the intended number of windows to catch incomplete runs.
 Existing reports are protected against overwrites.
 
-For optional TQ and ARE scoring, add `--objects` and supply integer
-`truth_ids` and `prediction_ids` of shape [20, H, W] in each archive.
-These masks must come from independent tracking of the observed and
-predicted fields under the same policy.
-
-See the [verification protocol](docs/evaluation.md) for definitions, matching
-rules, aggregation and treatment of undefined leads.
+See [Pixel scores](docs/evaluation.md#pixel-scores) for metric definitions
+and aggregation rules.
